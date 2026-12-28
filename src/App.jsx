@@ -53,6 +53,15 @@ function App() {
     setTodos(updateTodos);
   }
 
+  //fungsi hapus/delete todo
+  const handleDeleteTodo = (id) => {
+    const updateTodos = todos.filter((todo) => {
+      return todo.id !== id;
+    })
+
+    setTodos(updateTodos);
+  }
+
   return <>
   
   </>;
