@@ -32,8 +32,25 @@ function App() {
       }
       return todo;
     }) 
-    setTodos(updateTodos)
+    setTodos(updateTodos )
+  }
 
+  //simpan hasil edit teks tugas
+  const handleEditTodo = (id, newText) => {
+    //buat variabel untuk membersikan teks dari spasi
+    const cleanText = newText.trim();
+    if(!cleanText) return;
+
+    //update state todos dengan menambahkan tugas baru
+    const updateTodos = todos.map((todo) => {
+      if(todo.id === id) {
+        return {...todo, text: cleanText}
+      }
+      return todo;
+    })
+
+    //update state todos dengan hasil edit
+    setTodos(updateTodos);
   }
 
   return <>
