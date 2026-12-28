@@ -71,6 +71,18 @@ function App() {
     setTodos(activeTodos);
   }
 
+  //hitung daftar yg tampil sesuai filter
+  const filteredTodos = todos.filter((todo) => {
+    //kalau filter all, tampilkan semua
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
+    return true;
+  })
+
+  // Hitung sisa tugas aktif & apakah ada yang selesai
+  const activeCount = todos.filter((todo) => !todo.completed).length;
+  const hasCompleted = todos.some((todo) => todo.completed);
+
   return <>
   
   </>;
