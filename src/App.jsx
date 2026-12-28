@@ -27,49 +27,49 @@ function App() {
   // fungsi untuk centang / batal centang tugas
   const handleToggleTodo = (id) => {
     const updateTodos = todos.map((todo) => {
-      if(todo.id === id) {
-        return {...todo, completed: !todo.completed}
+      if (todo.id === id) {
+        return { ...todo, completed: !todo.completed };
       }
       return todo;
-    }) 
-    setTodos(updateTodos )
-  }
+    });
+    setTodos(updateTodos);
+  };
 
   //simpan hasil edit teks tugas
   const handleEditTodo = (id, newText) => {
     //buat variabel untuk membersikan teks dari spasi
     const cleanText = newText.trim();
-    if(!cleanText) return;
+    if (!cleanText) return;
 
     //update state todos dengan menambahkan tugas baru
     const updateTodos = todos.map((todo) => {
-      if(todo.id === id) {
-        return {...todo, text: cleanText}
+      if (todo.id === id) {
+        return { ...todo, text: cleanText };
       }
       return todo;
-    })
+    });
 
     //update state todos dengan hasil edit
     setTodos(updateTodos);
-  }
+  };
 
   //fungsi hapus/delete todo
   const handleDeleteTodo = (id) => {
     const remainingTodos = todos.filter((todo) => {
       return todo.id !== id;
-    })
+    });
 
     setTodos(remainingTodos);
-  }
+  };
 
   //fungsi hapus semua tugas yg udah selesai
   const handleClearCompleted = () => {
     const activeTodos = todos.filter((todo) => {
-      return !todo.completed
-    })
+      return !todo.completed;
+    });
 
     setTodos(activeTodos);
-  }
+  };
 
   //hitung daftar yg tampil sesuai filter
   const filteredTodos = todos.filter((todo) => {
@@ -77,15 +77,35 @@ function App() {
     if (filter === "active") return !todo.completed;
     if (filter === "completed") return todo.completed;
     return true;
-  })
+  });
 
   // Hitung sisa tugas aktif & apakah ada yang selesai
   const activeCount = todos.filter((todo) => !todo.completed).length;
   const hasCompleted = todos.some((todo) => todo.completed);
 
-  return <>
-  
-  </>;
+  return (
+    <>
+      <main className="app-shell">
+        <div className="app-card">
+          <header className="app-header">
+            <h1 className="app-title">Daily Todo List</h1>
+            <p className="app-subtitle">Catat tugas harimu dengan rapih</p>
+          </header>
+
+          {/* Komponen TodoForm, FilterBar, TodoList akan kita pasang di langkah berikutnya */}
+          <p className="app-subtitle">
+            Total tugas: {todos.length} | Aktif: {activeCount} | Tampil:{" "}
+            {filteredTodos.length}
+          </p>
+          {hasCompleted && (
+            <button type="button" onClick={handleClearCompleted}>
+              Clear Completed
+            </button>
+          )}
+        </div>
+      </main>
+    </>
+  );
 }
 
 export default App;
