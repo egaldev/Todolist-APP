@@ -55,11 +55,20 @@ function App() {
 
   //fungsi hapus/delete todo
   const handleDeleteTodo = (id) => {
-    const updateTodos = todos.filter((todo) => {
+    const remainingTodos = todos.filter((todo) => {
       return todo.id !== id;
     })
 
-    setTodos(updateTodos);
+    setTodos(remainingTodos);
+  }
+
+  //fungsi hapus semua tugas yg udah selesai
+  const handleClearCompleted = () => {
+    const activeTodos = todos.filter((todo) => {
+      return !todo.completed
+    })
+
+    setTodos(activeTodos);
   }
 
   return <>
