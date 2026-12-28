@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
+import TodoForm from "./components/TodoForm/TodoForm.jsx";
 
 function App() {
   //data utama tugas untuk disimpan di localStorage otomatis
@@ -91,12 +92,17 @@ function App() {
             <h1 className="app-title">Daily Todo List</h1>
             <p className="app-subtitle">Catat tugas harimu dengan rapih</p>
           </header>
+          <TodoForm onAddTodo={addTodo} />
 
-          {/* Komponen TodoForm, FilterBar, TodoList akan kita pasang di langkah berikutnya */}
-          <p className="app-subtitle">
-            Total tugas: {todos.length} | Aktif: {activeCount} | Tampil:{" "}
-            {filteredTodos.length}
-          </p>
+          {/* Informasi statistik tugas */}
+          <div className="todo-info">
+            <p className="app-subtitle-info">Total tugas: {todos.length}</p>
+
+            <p className="app-subtitle-info">Aktif: {activeCount}</p>
+
+            <p className="app-subtitle-info">Tampil: {filteredTodos.length}</p>
+          </div>
+
           {hasCompleted && (
             <button type="button" onClick={handleClearCompleted}>
               Clear Completed

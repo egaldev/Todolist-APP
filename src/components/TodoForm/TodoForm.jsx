@@ -22,11 +22,26 @@ const TodoForm = ({onAddTodo}) => {
     }
 
 
-
-
     return(
         <>
+            <form className="todo-form" onSubmit={handleSubmit}>
+                <label htmlFor="todo-input" className="sr-only">
+                    Tambah tugas baru
+                </label>
 
+                <input
+                    id="todo-input"
+                    type="text"
+                    className="todo-input"
+                    value={text}
+                    onChange={(event) => setText(event.target.value)}
+                    placeholder="Masukkan tugas baru"
+                />
+
+                <button className="todo-add-btn" type="submit">
+                    Tambah
+                </button>
+            </form>
         </>
     )
 }
