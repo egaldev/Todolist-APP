@@ -102,6 +102,7 @@ function App() {
             Filter={filter}
             hasCompleted={hasCompleted}
             onFilterChange={setFilter}
+            onClearCompleted={handleClearCompleted}
           />
 
           <TodoList
