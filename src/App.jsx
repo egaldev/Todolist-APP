@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
 import TodoForm from "./components/TodoForm/TodoForm.jsx";
+import TodoList from "./components/TodoList/TodoList.jsx"
+import FilterBar from './components/FilterBar/FilterBar.jsx';
 
 function App() {
   //data utama tugas untuk disimpan di localStorage otomatis
@@ -94,8 +96,24 @@ function App() {
           </header>
           <TodoForm onAddTodo={addTodo} />
 
+          {/* FILTER BAR */}
+          <FilterBar
+            activeCount={activeCount}
+            Filter={filter}
+            hasCompleted={hasCompleted}
+            onFilterChange={setFilter}
+          />
+
+          <TodoList
+            filter={filter}
+            onDeleteTodo={handleDeleteTodo}
+            onEditTodo={handleEditTodo}
+            onToggleTodo={handleToggleTodo}
+            todos={filteredTodos}
+          />
+
           {/* Informasi statistik tugas */}
-          <div className="todo-info">
+          {/* <div className="todo-info">
             <p className="app-subtitle-info">Total tugas: {todos.length}</p>
 
             <p className="app-subtitle-info">Aktif: {activeCount}</p>
@@ -107,7 +125,7 @@ function App() {
             <button type="button" onClick={handleClearCompleted}>
               Clear Completed
             </button>
-          )}
+          )} */}
         </div>
       </main>
     </>
