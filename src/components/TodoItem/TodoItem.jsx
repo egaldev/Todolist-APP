@@ -27,6 +27,21 @@ const TodoItem = ({
         setIsEditing(false)
     }
 
+    //membuat fungsi cancel edit
+    function handleCancelEdit() {
+        setDraftText(todo.text)
+        setIsEditing(false);
+    }
+
+    //membuat fungsi event triger tombol enter
+    function handleKeyDown(e) {
+        if(e.key === "Enter") {
+            handleSaveEdit();
+        }else if(e.key === "Escape") {
+            handleCancelEdit()
+        }
+    }
+
 
     return(
         <>
